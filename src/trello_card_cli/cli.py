@@ -130,6 +130,9 @@ def main(argv: Sequence[str] | None = None) -> int:
     parser = build_parser()
     args = parser.parse_args(argv)
 
+    if args.command == "add" and not args.label and not args.label_id:
+        parser.error("the add command requires at least one --label or --label-id")
+
     try:
         if args.command == "add":
             return _run_add_command(args)

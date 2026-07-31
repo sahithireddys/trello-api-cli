@@ -125,6 +125,8 @@ def test_missing_credentials_return_exit_code_one(
             "To Do",
             "--name",
             "Test card",
+            "--label",
+            "Bug",
             "--comment",
             "Test comment",
         ]
@@ -136,3 +138,24 @@ def test_missing_credentials_return_exit_code_one(
     assert "Missing required environment variable" in captured.err
     assert "Traceback" not in captured.err
     assert captured.out == ""
+
+
+def test_at_least_one_label_is_required() -> None:
+    """The CLI requires a label name or label ID."""
+
+    with pytest.raises(SystemExit) as error:
+        main(
+            [
+                "add",
+                "--board",
+                "Engineering",
+                "--list",
+                "To Do",
+                "--name",
+                "Test card",
+                "--comment",
+                "Test comment",
+            ]
+        )
+
+    assert error.value.code == 2
