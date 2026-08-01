@@ -138,6 +138,27 @@ mypy src
 
 ---
 
+## Manual Integration Test
+
+The application was validated against a private Trello test board using a real
+Trello API key and token.
+
+The integration test confirmed that the CLI can:
+
+- Authenticate using environment variables
+- Resolve a board by name
+- Resolve a list by name
+- Resolve multiple labels by name
+- Create a Trello card
+- Attach multiple existing labels
+- Add a comment to the created card
+- Return the URL of the created card
+
+Credentials were provided only through environment variables and were not stored
+in the repository.
+
+---
+
 ## Project Structure
 
 ```
