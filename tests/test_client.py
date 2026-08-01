@@ -193,3 +193,31 @@ def test_invalid_collection_response_is_rejected(
         match="invalid boards response",
     ):
         client.list_boards()
+
+
+def test_list_board_labels_accepts_unnamed_labels(
+    config: TrelloConfig,
+) -> None:
+    """Trello may return valid labels with an empty name."""
+    session = Mock(spec=Session)
+    session.request.return_value = make_response(
+        payload=[
+            {
+                "id": "label-unnamed",
+                "name": "",
+                "color": "green",
+            },
+            {
+                "id": "label-bug",
+                "name": "Bug",
+                "color": "red",
+            },
+        ]
+    )
+
+    client = TrelloClient(config, session=session)
+    labels = client.list_board_labels("board-1")
+
+    assert len(labels) == 2
+    assert labels[0].name == ""
+    assert labels[1].name == "Bug"

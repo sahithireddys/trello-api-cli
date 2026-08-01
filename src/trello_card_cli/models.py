@@ -25,6 +25,22 @@ def _required_string(
     return value
 
 
+def _optional_string(
+    payload: Mapping[str, Any],
+    field_name: str,
+) -> str:
+    """Read an optional string field from an API response."""
+    value = payload.get(field_name)
+
+    if value is None:
+        return ""
+
+    if not isinstance(value, str):
+        raise TrelloAPIError(f"Trello returned an invalid field '{field_name}': expected a string.")
+
+    return value
+
+
 @dataclass(frozen=True, slots=True)
 class Board:
     """A Trello board used by the current member."""
@@ -76,7 +92,7 @@ class Label:
 
         return cls(
             id=_required_string(payload, "id", "label"),
-            name=_required_string(payload, "name", "label"),
+            name=_optional_string(payload, "name"),
             color=color_value if isinstance(color_value, str) else None,
         )
 
